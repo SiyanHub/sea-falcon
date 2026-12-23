@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>海隼</title><style>/*INTERFACE*/</style></head><body><canvas id="scene"></canvas><canvas id="hud" class="hide"></canvas><main class="lobby" id="home">
+ <header class="lobbyHeader">
+  <div class="brand"><i class="wing" aria-hidden="true"></i><span>岬湾飞行俱乐部</span></div>
+  <button type="button" class="helpLink" id="help">操作指南</button>
+ </header>
+ <section class="panel" aria-label="开始飞行">
+  <h1>海隼</h1>
+  <div class="mission">
+   <div class="mapPicker">
+    <div class="label" id="mapLabel">地图</div>
+    <div class="seg" id="mapSelection" role="group" aria-labelledby="mapLabel"></div>
+   </div>
+   <div class="label" id="missionLabel">飞行模式</div>
+   <div class="seg modeSwitch" id="modes" role="group" aria-labelledby="missionLabel"></div>
+   <div class="launchHeight" id="launchHeight" hidden>
+    <label for="altitude">起飞高度</label>
+    <select id="altitude"><option value="sea">贴海 · 19 m</option><option value="air">高空练习 · 1,200 m</option></select>
+   </div>
+   <div id="fightOptions" class="fightOptions">
+    <div class="row">
+     <div>
+      <div class="label" id="sizeLabel">对战规模</div>
+      <div class="seg" id="sizes" role="group" aria-labelledby="sizeLabel"></div>
+     </div>
+     <div><label for="weapon">武器</label><select id="weapon"><option value="all">机炮 + 导弹</option><option value="guns">纯机炮</option></select></div>
+     <div id="duration"><label for="minutes">时间</label><select id="minutes"><option value="3">3 分钟</option><option selected value="5">5 分钟</option><option value="8">8 分钟</option></select></div>
+    </div>
+   </div>
+  </div>
+  <div class="launch">
+   <button class="major" id="solo"><i class="playMark" aria-hidden="true"></i>单人起飞</button>
+   <button class="alt" id="multi">好友房间</button>
+  </div>
+  <section class="controlSection">
+   <div class="controlLine">
+    <div class="label" id="controlLabel">操控</div>
+    <div id="difficulty" class="seg" role="group" aria-labelledby="controlLabel"></div>
+   </div>
+   <div class="desc" id="difficultyHint"></div>
+  </section>
+ </section>
+ <section class="hangar" aria-label="机库">
+  <div class="stage" id="stage">
+   <p class="orbitHint" id="orbitHint">拖动旋转 · 滚轮缩放</p>
+  </div>
+  <div class="hangarDock">
+   <div class="airframe">
+    <div class="airframeName"><span id="heroName">F/A-18C</span><span id="planeName">大黄蜂</span></div>
+    <div class="desc" id="desc"></div>
+   </div>
+   <div class="aircraftList" id="models" role="group" aria-label="选择座机"></div>
+  </div>
+ </section>
+</main>
+<div id="controls" class="flightBtns hide"><button id="spectate" aria-label="切换观战队友" hidden>队友</button><button id="chartToggle" hidden>航图</button><button id="switch">座舱</button><button id="menu">飞行设置</button></div>
+<div id="touchDeck" class="touchDeck hide" aria-label="触屏飞行操作">
+ <div class="touchLeft">
+  <div class="rollControls" id="rollControls" hidden><button data-key="KeyA" aria-label="向左翻滚">↶</button><button data-key="KeyD" aria-label="向右翻滚">↷</button><button id="levelKey" data-key="KeyX">回正</button></div>
+  <div class="rollControls" id="spaceControls" hidden><button data-key="KeyQ" aria-label="向左侧推">左推</button><button data-key="Brake" aria-label="制动">制动</button><button data-key="KeyE" aria-label="向右侧推">右推</button></div>
+  <div id="stick" class="stick" aria-label="飞行方向"><i id="stickCap" class="stickCap"></i></div>
+ </div>
+ <div class="touchRight">
+  <button id="slowKey" data-key="KeyS">减速</button><button id="thrustKey" data-key="KeyW">加速</button>
+  <button data-key="ShiftLeft" class="accent">加力</button><button id="fireButton" data-key="fire" hidden>机炮</button>
+  <button id="missileButton" data-key="missile" hidden>导弹</button>
+ </div>
+</div><div id="modal" class="glass hide"><section class="card" role="dialog" aria-modal="true" aria-labelledby="title"><h2 id="title"></h2><div id="body"></div><div id="actions"></div></section></div><div id="toast" class="tip hide" role="status"></div><script>/*APP*/</script></body></html>
